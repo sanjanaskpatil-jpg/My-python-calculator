@@ -1,0 +1,38 @@
+import streamlit as st
+
+st.set_page_config(
+    page_title="My Calculator",
+    page_icon="🧮"
+)
+
+st.title("🧮 My Python Calculator")
+st.write("A simple calculator made with Python")
+
+num1 = st.number_input("Enter first number")
+
+operation = st.selectbox(
+    "Choose an operation",
+    ["Addition (+)", "Subtraction (-)", "Multiplication (×)", "Division (÷)"]
+)
+
+num2 = st.number_input("Enter second number")
+
+if st.button("Calculate"):
+
+    if operation == "Addition (+)":
+        result = num1 + num2
+
+    elif operation == "Subtraction (-)":
+        result = num1 - num2
+
+    elif operation == "Multiplication (×)":
+        result = num1 * num2
+
+    elif operation == "Division (÷)":
+        if num2 == 0:
+            st.error("You cannot divide by zero.")
+        else:
+            result = num1 / num2
+
+    if not (operation == "Division (÷)" and num2 == 0):
+        st.success(f"Result = {result}")
